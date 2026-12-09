@@ -1,6 +1,50 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coming soon</title></head>
-<body style="font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0">
-<h1>poom's app is coming soon</h1></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Dark Koosons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="480" height="270"></canvas>
+  <div id="hud">
+    <div id="hudTop"><span id="emb"></span><span id="koo"></span></div>
+    <div id="zoneName"></div>
+    <div id="bossName"></div>
+    <div id="banner"><div id="bannerBig"></div><div id="bannerSub"></div></div>
+    <div id="prompt"></div>
+    <div id="toast"></div>
+  </div>
+  <div id="dialog" hidden>
+    <div id="dlgName"></div>
+    <div id="dlgText"></div>
+    <div id="dlgHint">&#9660;</div>
+  </div>
+  <div id="menu" hidden>
+    <h1 id="menuTitle"></h1>
+    <div id="menuText"></div>
+    <div id="menuItems"></div>
+    <div id="menuDesc"></div>
+  </div>
+</div>
+<div id="touch" aria-hidden="true">
+  <div id="pad">
+    <button data-act="up" class="tb up">&#9650;</button>
+    <button data-act="left" class="tb left">&#9664;</button>
+    <button data-act="right" class="tb right">&#9654;</button>
+    <button data-act="down" class="tb down">&#9660;</button>
+  </div>
+  <div id="btns">
+    <button data-act="ab1" class="tb b1">1</button>
+    <button data-act="ab2" class="tb b2">2</button>
+    <button data-act="pause" class="tb b3">II</button>
+    <button data-act="attack" class="tb b4">Cut</button>
+    <button data-act="dodge" class="tb b5">Roll</button>
+    <button data-act="jump" class="tb b6">Jump</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

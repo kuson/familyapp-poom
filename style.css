@@ -1,0 +1,103 @@
+/* Dark Koosons: dull, dark-fantasy colours and a chunky pixel look */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; height: 100%; background: #050506; color: #b9b4a6;
+  font-family: "Courier New", Courier, monospace; overflow: hidden;
+  -webkit-user-select: none; user-select: none; touch-action: none;
+}
+body { display: flex; align-items: center; justify-content: center; }
+body.touch { align-items: flex-start; }
+
+#stage { position: relative; width: 480px; height: 270px; font-size: 8px; background: #000; }
+#game {
+  width: 100%; height: 100%; display: block;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+#hud { position: absolute; inset: 0; pointer-events: none; text-shadow: 0.12em 0.12em 0 #000; }
+#hudTop { position: absolute; top: 0.6em; right: 1em; font-size: 1em; font-weight: bold; }
+#emb { color: #b5772e; margin-right: 1.2em; }
+#koo { color: #b8a66a; }
+#zoneName {
+  position: absolute; top: 22%; left: 0; right: 0; text-align: center; font-size: 2em;
+  letter-spacing: 0.35em; color: #a9a391; opacity: 0; transition: opacity 0.8s;
+}
+#zoneName.on { opacity: 1; }
+#bossName {
+  position: absolute; bottom: 3.4em; left: 0; right: 0; text-align: center; font-size: 1em;
+  letter-spacing: 0.2em; color: #a9a391;
+}
+#banner {
+  position: absolute; top: 36%; left: 0; right: 0; text-align: center; opacity: 0;
+  transition: opacity 0.6s; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.8), transparent);
+  padding: 1em 0;
+}
+#banner.on { opacity: 1; }
+#bannerBig { font-size: 3em; letter-spacing: 0.3em; color: #b8a66a; }
+#banner.bad #bannerBig { color: #8a2b2f; }
+#bannerSub { font-size: 1em; margin-top: 0.4em; color: #8d887a; }
+#prompt {
+  position: absolute; bottom: 1.2em; left: 0; right: 0; text-align: center; font-size: 1em; color: #cfc9b8;
+}
+#toast {
+  position: absolute; top: 3em; left: 0; right: 0; text-align: center; font-size: 1em; color: #cfc9b8;
+  opacity: 0; transition: opacity 0.4s;
+}
+#toast.on { opacity: 1; }
+
+#dialog {
+  position: absolute; left: 6%; right: 6%; bottom: 5%; min-height: 6.5em; padding: 0.9em 1.2em;
+  background: rgba(8, 8, 10, 0.94); border: 0.25em solid #4a4a58; outline: 0.12em solid #000;
+  font-size: 1.05em; line-height: 1.45; cursor: pointer;
+}
+#dlgName { color: #b8a66a; margin-bottom: 0.3em; letter-spacing: 0.1em; }
+#dlgHint { position: absolute; right: 0.8em; bottom: 0.3em; color: #6a6a78; animation: bob 0.8s infinite alternate; }
+@keyframes bob { to { transform: translateY(0.25em); } }
+
+#menu {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 74%; max-height: 94%; display: flex; flex-direction: column;
+  padding: 1em 1.4em; background: rgba(8, 8, 10, 0.95); border: 0.25em solid #4a4a58;
+  outline: 0.12em solid #000; font-size: 1em;
+}
+#menu.title { background: rgba(6, 6, 8, 0.55); border-color: transparent; outline: none; width: 60%; }
+#menu.title #menuTitle { font-size: 4em; text-align: center; color: #9d9580; letter-spacing: 0.22em; margin-bottom: 0.1em; }
+#menu.title #menuText { text-align: center; margin-bottom: 1.4em; }
+#menu.title .mi { text-align: center; }
+#menuTitle { margin: 0 0 0.3em; font-size: 1.7em; font-weight: normal; letter-spacing: 0.2em; color: #b8a66a; }
+#menuText { color: #8d887a; white-space: pre-line; line-height: 1.4; margin-bottom: 0.6em; }
+#menuItems { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+.mi {
+  padding: 0.5em 0.8em; margin: 0.12em 0; border: 0.12em solid transparent; cursor: pointer;
+  color: #a9a391; line-height: 1.25;
+}
+.mi.sel { border-color: #6a5a8a; background: #17151d; color: #e0dac8; }
+.mi.off { color: #55524a; }
+#menuDesc { min-height: 3.6em; margin-top: 0.6em; padding-top: 0.5em; border-top: 0.12em solid #2a2a33; color: #8d887a; line-height: 1.35; white-space: pre-line; }
+#menu.title #menuDesc { border: 0; text-align: center; min-height: 2.6em; }
+
+/* On-screen buttons, only shown after the first touch */
+#touch { display: none; }
+body.touch #touch { display: block; }
+#pad, #btns { position: fixed; bottom: 12px; width: 168px; height: 168px; z-index: 5; }
+#pad { left: 10px; }
+#btns { right: 10px; }
+.tb {
+  position: absolute; width: 54px; height: 54px; border-radius: 10px; border: 2px solid #4a4a58;
+  background: rgba(20, 20, 26, 0.6); color: #a9a391; font: bold 13px "Courier New", monospace;
+  touch-action: none; -webkit-tap-highlight-color: transparent;
+}
+.tb:active, .tb.on { background: rgba(106, 90, 138, 0.6); }
+.up { left: 57px; top: 0; } .left { left: 0; top: 57px; } .right { left: 114px; top: 57px; } .down { left: 57px; top: 114px; }
+.b1 { left: 0; top: 0; } .b2 { left: 57px; top: 0; } .b3 { left: 114px; top: 0; }
+.b4 { left: 0; top: 76px; width: 80px; height: 80px; } .b5 { left: 88px; top: 57px; width: 80px; } .b6 { left: 88px; top: 114px; width: 80px; }
+
+/* Small screens: make the menus fill the screen with readable text */
+@media (max-width: 760px) {
+  #menu { position: fixed; inset: 0; transform: none; width: auto; max-height: none; font-size: 14px; z-index: 10; }
+  #menu.title { background: rgba(6, 6, 8, 0.8); width: auto; }
+  #menu.title #menuTitle { font-size: 2.2em; }
+  #dialog { position: fixed; left: 4px; right: 4px; bottom: 190px; font-size: 14px; z-index: 10; }
+  #hudTop, #prompt, #toast, #bossName { font-size: 11px; }
+  #zoneName { font-size: 16px; } #bannerBig { font-size: 20px; } #bannerSub { font-size: 11px; }
+}
